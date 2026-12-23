@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,34 +9,53 @@
 <meta property="og:description" content="Accessible Flutter apps for Android and iOS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nivinnoushad.github.io/portfolio_nivin/">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="#home"><span aria-hidden="true">NN</span>Nivin Noushad</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#accessibility">Accessibility</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" class="round" id="theme" aria-label="Use light theme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+  <button type="button" class="round" id="open" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
 
-<div class="hero">
-  <header class="wrap top">
-    <a class="name" href="#main">Nivin Noushad</a>
-    <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<main id="main">
+<section id="home" class="wrap hero">
+  <div class="pitch">
+    <p class="hello">Hi, I'm <strong>Nivin Noushad</strong></p>
+    <h1>I build Flutter apps <span>you can see, touch and hear</span></h1>
+    <p>I'm a senior software engineer with 7 years in software development, 6 of them building Flutter apps for Android and iOS. I care about clean architecture, smooth screens and apps that work with a screen reader.</p>
+    <p class="actions"><a class="button" href="#projects">View my projects</a><a class="button ghost" href="mailto:coolnivin@gmail.com">Email me</a></p>
+  </div>
+  <div class="orbit">
+    <img src="assets/nivin.jpg" alt="Nivin Noushad" width="234" height="234">
+    <ul>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v18H8zM11 18h2"/></svg><div><b>Flutter</b><small>Cross-platform apps</small></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><b>Dart</b><small>Language</small></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><div><b>BLoC</b><small>State management</small></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-4 16-4 16 0s-16 4-16 0v10c0 4 16 4 16 0V7M4 12c0 4 16 4 16 0"/></svg><div><b>Firebase</b><small>Backend services</small></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 9l8 1.500L20 9M12 10.500V15M12 15l-3 6M12 15l3 6"/></svg><div><b>Accessibility</b><small>TalkBack, VoiceOver</small></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12M6 18h12M6 6v12M18 6v12M6 18L18 6"/></svg><div><b>GraphQL</b><small>And REST APIs</small></div></li>
+    </ul>
+  </div>
+</section>
 
-  <main id="main" class="wrap intro">
-    <div class="pitch">
-      <h1>I build Flutter apps you can see, touch and hear.</h1>
-      <p>I'm a senior software engineer with 7 years in software development, 6 of them building Flutter apps for Android and iOS. I care about clean architecture, smooth screens and apps that work with a screen reader.</p>
-      <p class="actions">
-        <a class="button" href="mailto:coolnivin@gmail.com">Email me</a>
-        <a class="plain" href="https://github.com/NIVINNOUSHAD">See my GitHub</a>
-      </p>
-    </div>
-
-    <section class="demo" aria-labelledby="demo-title">
+<section id="accessibility" class="wrap block">
+  <h2>Apps that work for everyone</h2>
+  <p class="lead">I build with TalkBack, VoiceOver and Flutter Semantics. Here is what that means in practice.</p>
+  <div class="demo card" role="group" aria-labelledby="demo-title">
       <div class="phone" aria-hidden="true">
         <img data-item="0" src="assets/nivin.jpg" alt="" width="96" height="96">
         <b data-item="1">Nivin Noushad</b>
@@ -46,7 +65,7 @@
         <i data-item="5">Email Nivin</i>
       </div>
       <div class="reader">
-        <h2 id="demo-title">Hear this screen</h2>
+        <h3 id="demo-title">Hear this screen</h3>
         <p>Step through it the way a screen reader user does.</p>
         <p class="said" id="said" aria-live="polite">Photo of Nivin Noushad, image</p>
         <pre tabindex="0" aria-label="Flutter code for this item"><code id="code">Image.asset(
@@ -59,20 +78,19 @@
           <button type="button" id="voice" aria-pressed="false" hidden>Speak aloud</button>
         </div>
       </div>
-    </section>
-  </main>
-</div>
+  </div>
+</section>
 
 <section id="projects" class="wrap block">
   <h2>Projects</h2>
   <!-- To link a project, wrap its name: <h3><a href="STORE LINK">Medlife</a></h3> -->
   <ul class="projects">
-    <li><h3>Medlife</h3><p>Insurance app</p></li>
-    <li><h3>FinTalkr</h3><p>AI financial advice recorder</p></li>
-    <li><h3>Hall Cop</h3><p>Student infraction reporting</p></li>
-    <li><h3>Junk Guru</h3><p>Junk removal management</p></li>
-    <li><h3>OneFit</h3><p>Fitness e-commerce</p></li>
-    <li><h3>Price Paper</h3><p>E-commerce app</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12h6M12 9v6"/></svg><h3>Medlife</h3><p>Insurance app</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM6 12a6 6 0 0 0 12 0M12 18v3"/></svg><h3>FinTalkr</h3><p>AI financial advice recorder</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17H6zM9 3h6v3H9zM9 11h6M9 15h4"/></svg><h3>Hall Cop</h3><p>Student infraction reporting</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><h3>Junk Guru</h3><p>Junk removal management</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><h3>OneFit</h3><p>Fitness e-commerce</p></li>
+    <li class="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1"/></svg><h3>Price Paper</h3><p>E-commerce app</p></li>
   </ul>
 </section>
 
@@ -106,25 +124,25 @@
   </ol>
 </section>
 
-<section class="wrap block">
-  <h2>Skills</h2>
+<section id="skills" class="wrap block">
+  <h2>Skills and education</h2>
   <dl class="skills">
-    <div><dt>Mobile</dt><dd>Flutter, Dart, Android, iOS</dd></div>
-    <div><dt>Accessibility</dt><dd>TalkBack, VoiceOver, Flutter Semantics</dd></div>
-    <div><dt>Architecture</dt><dd>BLoC, Provider, MVC</dd></div>
-    <div><dt>APIs and backend</dt><dd>REST, GraphQL, Firebase</dd></div>
-    <div><dt>Tools</dt><dd>Git, Google Maps, AI-assisted development</dd></div>
-    <div><dt>Education</dt><dd>B.Tech, University of Kerala, 2014 to 2018</dd></div>
+    <div class="card"><dt>Mobile</dt><dd>Flutter, Dart, Android, iOS</dd></div>
+    <div class="card"><dt>Accessibility</dt><dd>TalkBack, VoiceOver, Flutter Semantics</dd></div>
+    <div class="card"><dt>Architecture</dt><dd>BLoC, Provider, MVC</dd></div>
+    <div class="card"><dt>APIs and backend</dt><dd>REST, GraphQL, Firebase</dd></div>
+    <div class="card"><dt>Tools</dt><dd>Git, Google Maps, AI-assisted development</dd></div>
+    <div class="card"><dt>Education</dt><dd>B.Tech, University of Kerala, 2014 to 2018</dd></div>
   </dl>
 </section>
 
-<footer id="contact">
-  <div class="wrap">
+<section id="contact" class="wrap block">
+  <div class="card contact">
     <h2>Get in touch</h2>
-    <p><a href="mailto:coolnivin@gmail.com">coolnivin@gmail.com</a></p>
-    <p><a href="https://github.com/NIVINNOUSHAD">github.com/NIVINNOUSHAD</a></p>
+    <p class="actions"><a class="button" href="mailto:coolnivin@gmail.com">coolnivin@gmail.com</a><a class="button ghost" href="https://github.com/NIVINNOUSHAD">See my GitHub</a></p>
   </div>
-</footer>
+</section>
+</main>
 <script src="script.js"></script>
 </body>
 </html>

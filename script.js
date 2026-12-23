@@ -49,3 +49,42 @@ if ('speechSynthesis' in window) {
   });
 }
 show(0);
+
+// Light and dark theme, remembered on this device when the browser allows it.
+const root = document.documentElement;
+const theme = find('theme');
+function setTheme(name) {
+  root.dataset.theme = name;
+  theme.setAttribute('aria-label', name === 'dark' ? 'Use light theme' : 'Use dark theme');
+}
+setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+theme.addEventListener('click', () => {
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Private mode: not remembered. */ }
+});
+
+// Phone menu.
+const menu = find('menu');
+const openButton = find('open');
+function setMenu(isOpen) {
+  menu.classList.toggle('show', isOpen);
+  openButton.setAttribute('aria-expanded', String(isOpen));
+}
+openButton.addEventListener('click', () => setMenu(!menu.classList.contains('show')));
+menu.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); openButton.focus(); }
+});
+
+// Highlights the section being read.
+const links = [...menu.querySelectorAll('a')];
+const watcher = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    links.forEach((link) => {
+      if (link.hash === `#${target.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach((link) => watcher.observe(document.querySelector(link.hash)));
